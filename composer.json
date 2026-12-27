@@ -58,9 +58,9 @@
         "cs": "@cs:fix",
         "cs:check": "phpcs -p -s --colors --report-full --report-summary",
         "cs:fix": "phpcbf -p --colors",
-        "psalm": "cpx psalm",
+        "psalm": "cpx vimeo/psalm",
         "sa": "@psalm",
-        "sa:bl": "cpx psalm --set-baseline=psalm-baseline.xml --long-progress --threads=1",
+        "sa:bl": "cpx vimeo/psalm --set-baseline=psalm-baseline.xml --long-progress --threads=1",
         "test": "phpunit --colors=always"
     }
 }
