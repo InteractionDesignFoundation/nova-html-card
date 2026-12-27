@@ -15,8 +15,4 @@
             <directory name="vendor" />
         </ignoreFiles>
     </projectFiles>
-    <disableExtensions>
-        <extension name="random"/>
-        <extension name="redis"/>
-    </disableExtensions>
 </psalm>

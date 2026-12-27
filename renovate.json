@@ -2,5 +2,13 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "local>InteractionDesignFoundation/.github:renovate-config"
+  ],
+  "packageRules": [
+    {
+      "description": "laravel-mix 6 does not work with newer webpack: 5.106.0 rejects the options of webpackbar 5, and 5.107.0 removed webpack/lib/SizeFormatHelpers. Lift this once laravel-mix supports them or is replaced.",
+      "matchManagers": ["npm"],
+      "matchPackageNames": ["webpack"],
+      "allowedVersions": "<5.106.0"
+    }
   ]
 }

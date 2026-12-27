@@ -38,6 +38,8 @@ jobs:
       - name: Install dependencies
         run: |
           composer config "http-basic.nova.laravel.com" "${{ secrets.NOVA_USERNAME }}" "${{ secrets.NOVA_4_LICENSE_KEY }}"
+          # The coding standard requires PHP 8.4+, but this package supports PHP 8.3 and the tests do not need it
+          composer remove --dev interaction-design-foundation/coding-standard --no-interaction --no-update
           composer require "laravel/framework:${{ matrix.laravel }}" "orchestra/testbench:${{ matrix.testbench }}" --no-interaction --no-update
           composer update --${{ matrix.dependency-version }} --prefer-dist --no-interaction
         env:
@@ -55,6 +57,7 @@ jobs:
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
 
       - name: Setup Node.js
+        id: setup-node
         uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6
         with:
           node-version: 24
@@ -64,7 +67,7 @@ jobs:
         id: npm-node_modules-cache
         with:
           path: node_modules
-          key: npm-${{ hashFiles('package.json') }}-node-22
+          key: npm-${{ hashFiles('package.json') }}-node-${{ steps.setup-node.outputs.node-version }}
 
       - name: Compile assets
         run: npm install && npm run prod
